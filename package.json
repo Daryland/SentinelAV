@@ -1,0 +1,82 @@
+{
+  "name": "sentinel-av",
+  "version": "1.0.0",
+  "description": "AI-Powered Antivirus — Sentinel AV",
+  "main": "electron/main.js",
+  "appId": "com.sentinel.av",
+  "productName": "Sentinel AV",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"webpack --watch --config webpack.renderer.config.js\" \"nodemon --exec electron . --watch electron\"",
+    "build": "webpack --config webpack.renderer.config.js && electron-builder",
+    "build:renderer": "webpack --config webpack.renderer.config.js",
+    "test": "jest",
+    "update-signatures": "node scripts/update-signatures.js"
+  },
+  "keywords": ["antivirus", "security", "electron", "claude-ai"],
+  "author": "Sentinel Security",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "axios": "^1.6.0",
+    "better-sqlite3": "^9.4.0",
+    "chokidar": "^3.6.0",
+    "electron-auto-launch": "^5.0.5",
+    "electron-updater": "^6.1.0",
+    "keytar": "^7.9.0",
+    "node-machine-id": "^1.1.12",
+    "systeminformation": "^5.22.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
+    "@babel/preset-react": "^7.24.0",
+    "babel-loader": "^9.1.0",
+    "concurrently": "^8.2.0",
+    "css-loader": "^6.10.0",
+    "electron": "^29.0.0",
+    "electron-builder": "^24.0.0",
+    "jest": "^29.0.0",
+    "nodemon": "^3.1.0",
+    "postcss": "^8.4.0",
+    "postcss-loader": "^8.1.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "style-loader": "^3.3.0",
+    "tailwindcss": "^3.4.0",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "build": {
+    "appId": "com.sentinel.av",
+    "productName": "Sentinel AV",
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "requireAdministrator",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "hardenedRuntime": true,
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "extraResources": [
+      "signatures/**",
+      "ai/**",
+      "engine/**"
+    ]
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/__tests__/**/*.js", "**/*.test.js"]
+  }
+}

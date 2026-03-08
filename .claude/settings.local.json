@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm test)",
+      "Bash(node -e \"const crypto=require\\(''crypto''\\);console.log\\(crypto.createHash\\(''sha256''\\).update\\(''hello world''\\).digest\\(''hex''\\)\\)\")"
+    ]
+  }
+}
